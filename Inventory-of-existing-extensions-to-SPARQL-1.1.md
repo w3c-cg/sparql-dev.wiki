@@ -31,7 +31,7 @@ Example:
 
 ## Apache Jena
 
-## Property Functions
+### Property Functions
 
 Example:
 
@@ -41,7 +41,7 @@ This is covered by [issue 6](https://github.com/w3c/sparql-12/issues/6).
 
 The list syntax is reused to become multiple arguments/results for the operation.
 
-## CONSTRUCT quads
+### CONSTRUCT quads
 
 https://jena.apache.org/documentation/query/construct-quad.html
 
@@ -50,7 +50,7 @@ https://jena.apache.org/documentation/query/construct-quad.html
         :s ?p :o
     } WHERE {  ... }
 
-## Generate JSON
+### Generate JSON
 
 https://jena.apache.org/documentation/query/generate-json-from-sparql.html
 
@@ -59,12 +59,12 @@ https://jena.apache.org/documentation/query/generate-json-from-sparql.html
       "title": ?title 
     } WHERE { ... }
 
-## Dynamic function call
+### Dynamic function call
 
    BIND(CALL(?x, ?y) AS ?z)
 
 See [issue #20](https://github.com/w3c/sparql-12/issues/20)
 
-## Statistics Aggregators
+### Statistics Aggregators
 
 `STDEV`, `STDEV_SAMP`, `STDEV_POP`, ``VARIANCE`, `VAR_SAMP`, `VAR_POP` following the SQL operations.
