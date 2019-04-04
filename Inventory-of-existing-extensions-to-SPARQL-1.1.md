@@ -77,6 +77,10 @@ See [issue #20](https://github.com/w3c/sparql-12/issues/20)
 
 [Connectors](http://graphdb.ontotext.com/documentation/enterprise/connectors.html) to Lucene, SOLR, Elastic that implement FTS, sorting, limit/offset, snippet extraction (hit highlighting), facets (including hierarchical), aggregations, sub-aggregations
 
+### Mongo Connector
+
+[GraphDB-Mongo Integration](http://graphdb.ontotext.com/documentation/standard/integrating-graphdb-with-mongodb.html) so you can store voluminous JSON in Mongo, and take only relevant parts of them as JSON-LD to GraphDB.
+
 ### Reasoning Control
 
 Builtin graphs `onto:implicit` and `onto:explicit` return only inferred/explicit triples respectively. This is similar to SPARQL Entailment regimes but not compatible.
@@ -86,4 +90,8 @@ Builtin graphs `onto:implicit` and `onto:explicit` return only inferred/explicit
 ### Explain Plan
 
 [Explain Plan](http://graphdb.ontotext.com/documentation/enterprise/explain-plan.html): Graph `onto:explain` returns a query plan, instead of actually executing the query
+
+### Semantic Similarity
+
+[Semantic similarity searches](http://graphdb.ontotext.com/documentation/enterprise/semantic-similarity-searches.html) based on text and graph (predication) vector embedding (distributional semantics)
 
