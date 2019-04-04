@@ -67,4 +67,23 @@ See [issue #20](https://github.com/w3c/sparql-12/issues/20)
 
 ### Statistics Aggregators
 
-`STDEV`, `STDEV_SAMP`, `STDEV_POP`, ``VARIANCE`, `VAR_SAMP`, `VAR_POP` following the SQL operations.
+`STDEV`, `STDEV_SAMP`, `STDEV_POP`, `VARIANCE`, `VAR_SAMP`, `VAR_POP` following the SQL operations.
+
+## GraphDB
+
+[GraphDB documentation](http://graphdb.ontotext.com/documentation/enterprise/)
+
+### Enterprise Connectors
+
+[Connectors](http://graphdb.ontotext.com/documentation/enterprise/connectors.html) to Lucene, SOLR, Elastic that implement FTS, sorting, limit/offset, snippet extraction (hit highlighting), facets (including hierarchical), aggregations, sub-aggregations
+
+### Reasoning Control
+
+Builtin graphs `onto:implicit` and `onto:explicit` return only inferred/explicit triples respectively. This is similar to SPARQL Entailment regimes but not compatible.
+[Delete optimization](http://graphdb.ontotext.com/documentation/enterprise/delete-optimisations.html): inferred triples without support are retracted (no full re-infer is needed). Predicate `onto:schemaTransaction` is used to mark axiomatic (T-Box) triples to make this process more efficient.
+[sameAs optimization](http://graphdb.ontotext.com/documentation/enterprise/sameas-optimisation.html): sameAs-equivalent URLs are treated as a cluster, and combinatorial triple expansion is avoided. Graph `onto:disable-sameAs` controls whether such triples should be returned in result sets (whether the clustered URLs should be enumerated).
+
+### Explain Plan
+
+[Explain Plan](http://graphdb.ontotext.com/documentation/enterprise/explain-plan.html): Graph `onto:explain` returns a query plan, instead of actually executing the query
+
