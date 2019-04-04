@@ -28,3 +28,43 @@ Example:
               search:property my:property;
               search:score ?score;
               search:snippet ?snippet ] .
+
+## Apache Jena
+
+## Property Functions
+
+Example:
+
+    ?segment apf:strSplit (?s ", ")
+
+This is covered by [issue 6](https://github.com/w3c/sparql-12/issues/6).
+
+The list syntax is reused to become multiple arguments/results for the operation.
+
+## CONSTRUCT quads
+
+https://jena.apache.org/documentation/query/construct-quad.html
+
+    CONSTRUCT {
+        GRAPH :g { ?s :p ?o }
+        :s ?p :o
+    } WHERE {  ... }
+
+## Generate JSON
+
+https://jena.apache.org/documentation/query/generate-json-from-sparql.html
+
+    JSON {
+      "author": ?author, 
+      "title": ?title 
+    } WHERE { ... }
+
+## Dynamic function call
+
+   BIND(CALL(?x, ?y) AS ?z)
+
+See [issue #20](https://github.com/w3c/sparql-12/issues/20)
+
+## Statistics Aggregators
+
+`STDEV`, `STDEV_SAMP`, `STDEV_POP`, ``VARIANCE`, `VAR_SAMP`, `VAR_POP` following the SQL operations.
