@@ -61,7 +61,7 @@ https://jena.apache.org/documentation/query/generate-json-from-sparql.html
 
 ### Dynamic function call
 
-   BIND(CALL(?x, ?y) AS ?z)
+    BIND(CALL(?x, ?y) AS ?z)
 
 See [issue #20](https://github.com/w3c/sparql-12/issues/20)
 
