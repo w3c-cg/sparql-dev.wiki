@@ -31,6 +31,10 @@ Example:
 
 ## Apache Jena
 
+#### XSD Datatypes
+
+Jena provides the functions from "[XPath and XQuery Functions and Operators 3.1](https://www.w3.org/TR/xpath-functions-31/)" for the atomic (so not sequences), non-XML-related datatypes expect for the picture string formatting operations (no contribution and no requests so far). It does provide a "afn:sprintf" with the more programmer-centric formatting strings.
+
 ### Property Functions
 
 Example:
