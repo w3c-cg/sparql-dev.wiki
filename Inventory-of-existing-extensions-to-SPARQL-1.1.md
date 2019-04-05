@@ -3,6 +3,7 @@
 * [Eclipse RDF4J](Inventory-of-existing-extensions-to-SPARQL-1.1#eclipse-rdf4j)
 * [Apache Jena](Inventory-of-existing-extensions-to-SPARQL-1.1#apache-jena)
 * [GraphDB](Inventory-of-existing-extensions-to-SPARQL-1.1#graphdb)
+* [Blazegraph](Inventory-of-existing-extensions-to-SPARQL-1.1#blazegraph)
 
 ## Eclipse RDF4J
 
@@ -102,4 +103,188 @@ Builtin graphs `onto:implicit` and `onto:explicit` return only inferred/explicit
 ### Semantic Similarity
 
 [Semantic similarity searches](http://graphdb.ontotext.com/documentation/enterprise/semantic-similarity-searches.html) based on text and graph (predication) vector embedding (distributional semantics)
+
+## Blazegraph
+
+The documentation for Blazegraph extensions can be found on [Blazegraph wiki](https://wiki.blazegraph.com/wiki/). 
+
+### Named Subqueries
+
+[Named subqueries](https://wiki.blazegraph.com/wiki/index.php/NamedSubquery) let you pre-compute solution sets which may be used multiple times within your query. They are useful when you want to process some subset of your data in multiple ways within a single query. You may also have multiple named subqueries. Each named subquery result can be INCLUDEd into the query in one or more places. The solution sets will be stored on the native heap (HTree) if the analytic query mode is enabled.
+
+```
+SELECT ...
+WITH {
+	# Subquery goes here
+} AS %NAME
+WHERE {
+	# Main query goes here
+	INCLUDE %NAME
+}
+```
+
+### Named solutions sets
+Blazegraph supports persistent named solution sets, which can be created either with `INSERT INTO ... SELECT` syntax:
+```
+INSERT INTO %solutionSet1
+SELECT ?product ?reviewer
+WHERE {
+          ?product a bsbm-inst:ProductType1 .
+          ?review bsbm:reviewFor ?product ;
+                  rev:reviewer ?reviewer .
+          ?reviewer bsbm:country ?country .
+}
+```
+
+or can be [managed explicitly](https://wiki.blazegraph.com/wiki/index.php/SPARQL_Update#Solution_Set_Management
+) by using:
+```
+CREATE ( SILENT )? (GRAPH IRIref | SOLUTIONS %VARNAME ( QuadData )? )
+DROP ( SILENT )? (GRAPH IRIref | DEFAULT | NAMED | ALL | GRAPHS | SOLUTIONS | SOLUTIONS %VARNAME)
+CLEAR ( SILENT )? (GRAPH IRIref | DEFAULT | NAMED | ALL | GRAPHS | SOLUTIONS | SOLUTIONS %VARNAME)
+```
+Named solution sets can be used with `INCLUDE %solutionSet` syntax mentioned above in Named Subqueries chapter.
+
+### RDF Statement Reification
+Blazegraph supports extended syntax that allows attaching triples to a statement as a subject ([RDF Reification](https://wiki.blazegraph.com/wiki/index.php/Reification_Done_Right)). Example:
+
+```
+@prefix : <http://bigdata.com> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix dct:  <http://purl.org/dc/elements/1.1/> .
+
+:bob foaf:name "Bob" .
+<<:bob foaf:age 23>> dct:creator <http://example.com/crawlers#c1> ;
+                     dct:source <http://example.net/homepage-listing.html> .
+```
+and the query using this:
+```
+PREFIX : <http://bigdata.com>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dct:  <http://purl.org/dc/elements/1.1/>
+
+SELECT ?age ?src WHERE {
+   ?bob foaf:name "Bob" .
+   <<?bob foaf:age ?age>> dct:source ?src .
+}
+```
+
+### Full-text search
+
+Blazegraph provides an integrated [full text indexing and search](https://wiki.blazegraph.com/wiki/index.php/FullTextSearch) facility.
+
+Example:
+```
+SELECT ?subj ?score
+ WHERE {
+   ?lit bds:search "mike" .
+   ?lit bds:relevance ?score .
+   ?subj ?p ?lit .
+ }
+```
+
+This is translated by query optimizer into a SERVICE clause:
+```
+SELECT ?sub ?score
+ WHERE {
+   SERVICE <http://www.bigdata.com/rdf/search#search> {
+     ?lit bds:search "mike" .
+     ?lit bds:relevance ?score .
+   }
+   ?subj ?p ?lit .
+}
+```
+
+[External FTS engines](https://wiki.blazegraph.com/wiki/index.php/ExternalFullTextSearch) are supported too:
+```
+PREFIX fts: <http://www.bigdata.com/rdf/fts#>
+SELECT ?res WHERE {
+  ?res fts:search "Alice" .
+  ?res fts:endpoint "http://localhost:1234/solr/blazegraph/select" .
+}
+```
+
+### Geospatial search
+
+[Geospatial datatypes](https://wiki.blazegraph.com/wiki/index.php/GeoSpatial) can be queried using Blazegraph’s custom SERVICE extension. 
+
+Example:
+```
+SELECT * WHERE {
+  SERVICE geo:search {
+    ?event geo:search "inCircle" .
+    ?event geo:searchDatatype geoliteral:lat-lon-time .
+    ?event geo:predicate example:happened .
+    ?event geo:spatialCircleCenter "48.13743#11.57549" .
+    ?event geo:spatialCircleRadius "100" . # default unit: Kilometers
+    ?event geo:timeStart "1356994800" .
+    ?event geo:timeEnd "1388530799" .   # 31.12.2013, 23:59:59
+  }
+}
+```
+
+### RDF GAS API
+Blazergaph provides set of algorithms that allow to implement (graph traversals)[https://wiki.blazegraph.com/wiki/index.php/RDF_GAS_API
+]. Example for BFS search in graph:
+
+```
+PREFIX gas: <http://www.bigdata.com/rdf/gas#>
+SELECT ?depth (count(?out) as ?cnt) {
+  SERVICE gas:service {
+     gas:program gas:gasClass "com.bigdata.rdf.graph.analytics.BFS" .
+     gas:program gas:in <ip:/112.174.24.90> . # one or more times, specifies the initial frontier.
+     gas:program gas:out ?out . # exactly once - will be bound to the visited vertices.
+     gas:program gas:out1 ?depth . # exactly once - will be bound to the depth of the visited vertices.
+     gas:program gas:maxIterations 4 . # optional limit on breadth first expansion.
+     gas:program gas:maxVisited 2000 . # optional limit on the #of visited vertices.
+  }
+} 
+group by ?depth
+order by ?depth
+```
+
+### Virtual Graphs
+
+Graphs can be members of a [virtual graph](https://wiki.blazegraph.com/wiki/index.php/VirtualGraphs). Membership in the virtual graph can be declared as triple:
+```
+:vg bd:virtualGraph :g1
+:vg bd:virtualGraph :g2
+```
+
+and then can be used as:
+```
+FROM VIRTUAL GRAPH :vg
+FROM NAMED VIRTUAL GRAPH :vg
+```
+
+### Truth management
+
+Blazegraph has SPARQL Update syntax to [control incremental truth maintenance](https://wiki.blazegraph.com/wiki/index.php/SPARQL_Update#Truth_Maintenance
+) and entailments:
+
+```
+DISABLE ENTAILMENTS;
+ENABLE ENTAILMENTS;
+CREATE ENTAILMENTS;
+DROP ENTAILMENTS;
+```
+
+### Query hints
+
+Blazegraph supports [query hints](https://wiki.blazegraph.com/wiki/index.php/QueryHints) using magic triples in SPARQL queries. Query hints may be used to change the default behavior of the query plan generator, or the runtime evaluation of the compiled query plan. 
+
+Example:
+```
+SELECT ?x ?o
+WHERE {
+
+  # disable join order optimizer for this group graph pattern.
+  hint:Query hint:optimizer "None" .
+
+  ?x rdfs:label ?o .
+  ?x rdf:type foaf:Person .
+}
+```
+
+Hint scope can be: Query, SubQuery, Group, GroupAndSubGroups, Prior. See [the docs](https://wiki.blazegraph.com/wiki/index.php/QueryHints) for the full list of hints.
 
