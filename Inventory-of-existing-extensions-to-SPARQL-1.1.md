@@ -1,5 +1,9 @@
 # An inventory of existing extensions
 
+* [Eclipse RDF4J](Inventory-of-existing-extensions-to-SPARQL-1.1#eclipse-rdf4j)
+* [Apache Jena](Inventory-of-existing-extensions-to-SPARQL-1.1#apache-jena)
+* [GraphDB](Inventory-of-existing-extensions-to-SPARQL-1.1#graphdb)
+
 ## Eclipse RDF4J
 
 ### less strict datatype restrictions in comparison operators
