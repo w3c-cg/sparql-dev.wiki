@@ -4,6 +4,7 @@
 * [Apache Jena](Inventory-of-existing-extensions-to-SPARQL-1.1#apache-jena)
 * [GraphDB](Inventory-of-existing-extensions-to-SPARQL-1.1#graphdb)
 * [Blazegraph](Inventory-of-existing-extensions-to-SPARQL-1.1#blazegraph)
+* [Kineo](Inventory-of-existing-extensions-to-SPARQL-1.1#kineo)
 
 ## Eclipse RDF4J
 
@@ -292,3 +293,23 @@ WHERE {
 
 Hint scope can be: Query, SubQuery, Group, GroupAndSubGroups, Prior. See [the docs](https://wiki.blazegraph.com/wiki/index.php/QueryHints) for the full list of hints.
 
+## Kineo
+
+### Window Functions
+
+Kineo implementes a SQL-like syntax for window functions that allow queries implementing "limit per resource", moving averages, quantiles, etc. For example:
+
+```sparql
+# 3 photos from each country
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+SELECT ?image ?country WHERE {
+	?image a foaf:Image ;
+		dcterms:coverage [ foaf:name ?country ; dcterms:type "Country" ] ;
+		.
+}
+HAVING (ROW_NUMBER() OVER (PARTITION BY ?country) <= 3)
+ORDER BY ?country
+```
+
+This is covered by [issue 47](https://github.com/w3c/sparql-12/issues/47).
