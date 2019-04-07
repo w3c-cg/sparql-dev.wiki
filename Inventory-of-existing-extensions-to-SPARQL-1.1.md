@@ -78,6 +78,10 @@ See [issue #20](https://github.com/w3c/sparql-12/issues/20)
 
 `STDEV`, `STDEV_SAMP`, `STDEV_POP`, `VARIANCE`, `VAR_SAMP`, `VAR_POP` following the SQL operations.
 
+### Dataset HTTP verbs
+
+Fuseki provides for GET, PUT, POST on the whole dataset treated as quads.
+
 ## GraphDB
 
 [GraphDB documentation](http://graphdb.ontotext.com/documentation/enterprise/)
