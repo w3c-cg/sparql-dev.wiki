@@ -117,7 +117,7 @@ The documentation for Blazegraph extensions can be found on [Blazegraph wiki](ht
 
 [Named subqueries](https://wiki.blazegraph.com/wiki/index.php/NamedSubquery) let you pre-compute solution sets which may be used multiple times within your query. They are useful when you want to process some subset of your data in multiple ways within a single query. You may also have multiple named subqueries. Each named subquery result can be INCLUDEd into the query in one or more places. The solution sets will be stored on the native heap (HTree) if the analytic query mode is enabled.
 
-```
+```sparql
 SELECT ...
 WITH {
 	# Subquery goes here
@@ -130,7 +130,7 @@ WHERE {
 
 ### Named solutions sets
 Blazegraph supports persistent named solution sets, which can be created either with `INSERT INTO ... SELECT` syntax:
-```
+```sparql
 INSERT INTO %solutionSet1
 SELECT ?product ?reviewer
 WHERE {
@@ -163,7 +163,7 @@ Blazegraph supports extended syntax that allows attaching triples to a statement
                      dct:source <http://example.net/homepage-listing.html> .
 ```
 and the query using this:
-```
+```sparql
 PREFIX : <http://bigdata.com>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 PREFIX dct:  <http://purl.org/dc/elements/1.1/>
@@ -179,7 +179,7 @@ SELECT ?age ?src WHERE {
 Blazegraph provides an integrated [full text indexing and search](https://wiki.blazegraph.com/wiki/index.php/FullTextSearch) facility.
 
 Example:
-```
+```sparql
 SELECT ?subj ?score
  WHERE {
    ?lit bds:search "mike" .
@@ -189,7 +189,7 @@ SELECT ?subj ?score
 ```
 
 This is translated by query optimizer into a SERVICE clause:
-```
+```sparql
 SELECT ?sub ?score
  WHERE {
    SERVICE <http://www.bigdata.com/rdf/search#search> {
@@ -201,7 +201,7 @@ SELECT ?sub ?score
 ```
 
 [External FTS engines](https://wiki.blazegraph.com/wiki/index.php/ExternalFullTextSearch) are supported too:
-```
+```sparql
 PREFIX fts: <http://www.bigdata.com/rdf/fts#>
 SELECT ?res WHERE {
   ?res fts:search "Alice" .
@@ -214,7 +214,7 @@ SELECT ?res WHERE {
 [Geospatial datatypes](https://wiki.blazegraph.com/wiki/index.php/GeoSpatial) can be queried using Blazegraph’s custom SERVICE extension. 
 
 Example:
-```
+```sparql
 SELECT * WHERE {
   SERVICE geo:search {
     ?event geo:search "inCircle" .
@@ -232,7 +232,7 @@ SELECT * WHERE {
 Blazergaph provides set of algorithms that allow to implement (graph traversals)[https://wiki.blazegraph.com/wiki/index.php/RDF_GAS_API
 ]. Example for BFS search in graph:
 
-```
+```sparql
 PREFIX gas: <http://www.bigdata.com/rdf/gas#>
 SELECT ?depth (count(?out) as ?cnt) {
   SERVICE gas:service {
@@ -257,7 +257,7 @@ Graphs can be members of a [virtual graph](https://wiki.blazegraph.com/wiki/inde
 ```
 
 and then can be used as:
-```
+```sparql
 FROM VIRTUAL GRAPH :vg
 FROM NAMED VIRTUAL GRAPH :vg
 ```
@@ -267,7 +267,7 @@ FROM NAMED VIRTUAL GRAPH :vg
 Blazegraph has SPARQL Update syntax to [control incremental truth maintenance](https://wiki.blazegraph.com/wiki/index.php/SPARQL_Update#Truth_Maintenance
 ) and entailments:
 
-```
+```sparql
 DISABLE ENTAILMENTS;
 ENABLE ENTAILMENTS;
 CREATE ENTAILMENTS;
@@ -279,7 +279,7 @@ DROP ENTAILMENTS;
 Blazegraph supports [query hints](https://wiki.blazegraph.com/wiki/index.php/QueryHints) using magic triples in SPARQL queries. Query hints may be used to change the default behavior of the query plan generator, or the runtime evaluation of the compiled query plan. 
 
 Example:
-```
+```sparql
 SELECT ?x ?o
 WHERE {
 
