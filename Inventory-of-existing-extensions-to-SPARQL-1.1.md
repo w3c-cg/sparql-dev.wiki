@@ -5,6 +5,7 @@
 * [GraphDB](Inventory-of-existing-extensions-to-SPARQL-1.1#graphdb)
 * [Blazegraph](Inventory-of-existing-extensions-to-SPARQL-1.1#blazegraph)
 * [Kineo](Inventory-of-existing-extensions-to-SPARQL-1.1#kineo)
+* [Comunica](Inventory-of-existing-extensions-to-SPARQL-1.1#comunica)
 
 ## Eclipse RDF4J
 
@@ -313,3 +314,22 @@ ORDER BY ?country
 ```
 
 This is covered by [issue 47](https://github.com/w3c/sparql-12/issues/47).
+
+## Comunica
+
+### Generalize SERVICE
+
+The `SERVICE` can by default be used to delegate queries to other SPARQL endpoints.
+Comunica generalizes this behaviour by allowing different kinds of sources do be federated over,
+such as raw RDF documents.
+
+```sparql
+SELECT *
+WHERE {
+  SERVICE <http://example.org/me.rdf> {
+     ?s ?p ?o .
+  } 
+}
+```
+
+Related to [issue 10](https://github.com/w3c/sparql-12/issues/10).
