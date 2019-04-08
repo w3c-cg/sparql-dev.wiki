@@ -339,15 +339,34 @@ Related to [issue 10](https://github.com/w3c/sparql-12/issues/10).
 
 ### Path queries
 
-[Stardog path queries documentation](https://www.stardog.com/docs/#_path_queries)
+[Stardog documentation](https://www.stardog.com/docs/#_path_queries)
 
 find paths between nodes in the RDF graph
 
-`PATHS [SHORTEST|ALL] [CYCLIC] [<DATASET>]`
-`START ?s [ = <IRI> | <GRAPH PATTERN> ] END ?e [ = <IRI> | <GRAPH PATTERN> ]`
-`VIA <GRAPH PATTERN> | <VAR> | <PATH>`
-`[MAX LENGTH <int>]`
-`[ORDER BY <condition>]`
-`[OFFSET <int>]`
-`[LIMIT <int>]`
+```PATHS [SHORTEST|ALL] [CYCLIC] [<DATASET>]
+START ?s [ = <IRI> | <GRAPH PATTERN> ] END ?e [ = <IRI> | <GRAPH PATTERN> ]
+VIA <GRAPH PATTERN> | <VAR> | <PATH>
+[MAX LENGTH <int>]
+[ORDER BY <condition>]
+[OFFSET <int>]
+[LIMIT <int>]```
 
+### Full text search
+
+[Stardog documentation](https://www.stardog.com/docs/#_search)
+
+### GeoSPARQL
+
+[Stardog documentation](https://www.stardog.com/docs/#_geospatial_query)
+
+### Query hints
+
+[Stardog documentation](https://www.stardog.com/docs/#_using_query_hints)
+
+### Virtual graphs
+
+[Stardog documentation](https://www.stardog.com/docs/#_enterprise_data_unification)
+
+### Machine learning
+
+[Stardog documentation](https://www.stardog.com/docs/#_machine_learning)
