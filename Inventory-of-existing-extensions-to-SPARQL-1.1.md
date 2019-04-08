@@ -349,7 +349,8 @@ VIA <GRAPH PATTERN> | <VAR> | <PATH>
 [MAX LENGTH <int>]
 [ORDER BY <condition>]
 [OFFSET <int>]
-[LIMIT <int>]```
+[LIMIT <int>]
+```
 
 ### Full text search
 
