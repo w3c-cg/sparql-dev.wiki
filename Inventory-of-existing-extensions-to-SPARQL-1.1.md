@@ -6,6 +6,7 @@
 * [Blazegraph](Inventory-of-existing-extensions-to-SPARQL-1.1#blazegraph)
 * [Kineo](Inventory-of-existing-extensions-to-SPARQL-1.1#kineo)
 * [Comunica](Inventory-of-existing-extensions-to-SPARQL-1.1#comunica)
+* [Stardog](Inventory-of-existing-extensions-to-SPARQL-1.1#stardog)
 
 ## Eclipse RDF4J
 
@@ -333,3 +334,20 @@ WHERE {
 ```
 
 Related to [issue 10](https://github.com/w3c/sparql-12/issues/10).
+
+## Stardog
+
+### Path queries
+
+[Stardog path queries documentation](https://www.stardog.com/docs/#_path_queries)
+
+find paths between nodes in the RDF graph
+
+`PATHS [SHORTEST|ALL] [CYCLIC] [<DATASET>]`
+`START ?s [ = <IRI> | <GRAPH PATTERN> ] END ?e [ = <IRI> | <GRAPH PATTERN> ]`
+`VIA <GRAPH PATTERN> | <VAR> | <PATH>`
+`[MAX LENGTH <int>]`
+`[ORDER BY <condition>]`
+`[OFFSET <int>]`
+`[LIMIT <int>]`
+
