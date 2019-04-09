@@ -85,6 +85,13 @@ See [issue #20](https://github.com/w3c/sparql-12/issues/20)
 
 Fuseki provides for GET, PUT, POST on the whole dataset treated as quads.
 
+### Extended assignement
+
+https://jena.apache.org/documentation/query/assignment.html
+
+Jena supports `LET` where the variable being assigned may already be set in the query. If is set, the expression tests to see if the value is the same as the expression evaluation - it is like a `FILTER sameTerm` in this case.
+
+
 ## GraphDB
 
 [GraphDB documentation](http://graphdb.ontotext.com/documentation/enterprise/)
