@@ -7,6 +7,7 @@
 * [Kineo](Inventory-of-existing-extensions-to-SPARQL-1.1#kineo)
 * [Comunica](Inventory-of-existing-extensions-to-SPARQL-1.1#comunica)
 * [Stardog](Inventory-of-existing-extensions-to-SPARQL-1.1#stardog)
+* [Virtuoso](Inventory-of-existing-extensions-to-SPARQL-1.1#virtuoso)
 
 ## Eclipse RDF4J
 
@@ -378,3 +379,8 @@ VIA <GRAPH PATTERN> | <VAR> | <PATH>
 ### Machine learning
 
 [Stardog documentation](https://www.stardog.com/docs/#_machine_learning)
+
+## Virtuoso
+
+### Anytime queries
+Return partial evaluation results if a time limit reached. Works for aggregates, where it can be used to return, for example, the count of matching values found within the time limit. Activated via `&timeout=xxxx` request parameter in the SPARQL protocol. Partial results are indicated by the presence of certain HTTP headers. [Documentation](http://docs.openlinksw.com/virtuoso/anytimequeries/)
