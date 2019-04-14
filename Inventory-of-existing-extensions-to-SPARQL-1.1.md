@@ -362,38 +362,94 @@ Related to [issue 10](https://github.com/w3c/sparql-12/issues/10).
 
 ### Path queries
 
-[Stardog documentation](https://www.stardog.com/docs/#_path_queries)
+Stardog's path queries are similar to SPARQL 1.1 property paths except that they return all intermediate nodes on each path.
 
-find paths between nodes in the RDF graph
+Simple example: find all paths from `:Alice` to `:Bob` via `:knows` triples: ``` PATHS START ?x = :Alice END ?y VIA :knows ```.
 
-```PATHS [SHORTEST|ALL] [CYCLIC] [<DATASET>]
-START ?s [ = <IRI> | <GRAPH PATTERN> ] END ?e [ = <IRI> | <GRAPH PATTERN> ]
-VIA <GRAPH PATTERN> | <VAR> | <PATH>
-[MAX LENGTH <int>]
-[ORDER BY <condition>]
-[OFFSET <int>]
-[LIMIT <int>]
+More complex path queries can return paths where each edge represents a complex connection between nodes in the graph, for example, when two actors co-star in a movie:
+
 ```
+PATHS START ?x = :Kevin_Bacon END ?y = :Robert_Redford
+VIA { ?movie a :Film ; :starring ?x , ?y  }
+```
+
+[Stardog documentation](https://www.stardog.com/docs/#_path_queries)
 
 ### Full text search
 
+Stardog supports special triple pattern syntax (inspired by Jena's LARQ) to integrate full-text search into SPARQL:
+
+```
+SELECT DISTINCT ?s ?score
+WHERE {
+?s ?p ?l.
+(?l ?score) <tag:stardog:api:property:textMatch> 'mac'.
+}
+```
+
 [Stardog documentation](https://www.stardog.com/docs/#_search)
 
-### GeoSPARQL
+### Geospatial queries
+
+Stardog supports geospatial queries over data encoded using WGS 84 or the OGC’s GeoSPARQL vocabulary. Any RDF data stored in Stardog using one or both of these vocabularies will be automatically indexed for geospatial queries.
 
 [Stardog documentation](https://www.stardog.com/docs/#_geospatial_query)
 
 ### Query hints
 
+Query hints in Stardog are encoded in comments using the `#pragma <<hint>>` syntax:
+
+```
+select ?s where {
+  ?s :p ?o1 .
+  {
+    #pragma group.joins
+    # these patterns will be joined first, before being joined with the other pattern
+    ?s :p ?o2 .
+    ?o1 :p ?o3 .
+  }
+}
+```
+
+In addition to controlling certain behaviour of the SPARQL optimiser hints can also be used change the semantics of queries, for example, it's possible to selectively turn off reasoning for parts of the query.
+
 [Stardog documentation](https://www.stardog.com/docs/#_using_query_hints)
 
-### Virtual graphs
+### Graph templates in `CONSTRUCT` queries
 
-[Stardog documentation](https://www.stardog.com/docs/#_enterprise_data_unification)
+Stardog supports the `graph` keyword in CONSTRUCT templates. Example (putting each subject into its own named graph):
 
-### Machine learning
+```
+CONSTRUCT { graph ?s { ?s ?p ?o } } where { ... }
+```
 
-[Stardog documentation](https://www.stardog.com/docs/#_machine_learning)
+### Inputs and outputs of `SERVICE` patterns
+
+Stardog supports use of services as functions which take inputs and return outputs, particularly, for [machine learning]():
+
+```
+SELECT * WHERE {
+  graph spa:model {
+      :myModel  spa:arguments (?director ?year ?studio) ;
+                spa:predict ?predictedGenre .
+  }
+
+  :TheGodfather :directedBy ?director ;
+                :year ?year ;
+                :studio ?studio ;
+                :genre ?originalGenre .
+}
+```
+
+This query evaluates the BGP below and feeds values of `?director`, `?year`, and `?studio` to an ML model which then computes the predicted genre of the movie and returns it via the `?predictedGenre` variable. This is a deviation from the standard bottom-up SPARQL evaluation semantics according to which the `graph spa:model {..}` pattern could be evaluated independently.
+
+### Custom functions and aggregation functions
+
+Both normal functions (used in `FILTER`s, projections, and `BIND` expressions) and aggregation functions can be written in any JVM-compatible language and dropped in a jar.
+
+### Interaction between property paths and named graphs
+
+The `query.pp.contexts` [server property](https://www.stardog.com/docs/#_stardog_configuration) controls how property paths interact with named graphs in the data. When set to true and the property path pattern is in the default scope (i.e. not inside a graph keyword), Stardog will check that paths do not span multiple named graphs (as per [18.1.7](https://www.w3.org/TR/sparql11-query/#sparqlPropertyPaths)). Otherwise paths can span multiple graphs.
 
 ## Virtuoso
 
