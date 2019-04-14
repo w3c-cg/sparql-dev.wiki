@@ -425,7 +425,7 @@ CONSTRUCT { graph ?s { ?s ?p ?o } } where { ... }
 
 ### Inputs and outputs of `SERVICE` patterns
 
-Stardog supports use of services as functions which take inputs and return outputs, particularly, for [machine learning]():
+Stardog supports use of services as functions which take inputs and return outputs, particularly, for [machine learning](https://www.stardog.com/docs/#_machine_learning):
 
 ```
 SELECT * WHERE {
