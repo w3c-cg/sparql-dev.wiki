@@ -40,6 +40,21 @@ Example:
 
 ## Apache Jena
 
+### ARQ extension functions
+
+Functions from [Functions in ARQ](https://jena.apache.org/documentation/query/library-function.html) with no SPARQL 1.1 equivalent: 
+
+   afn:bnode(?x)
+   afn:localname(?x)
+   afn:namespace(?x)
+   afn:sprintf(format, v1, v2, ...)
+   afn:min(num1, num2)
+   afn:max(num1, num2)
+   afn:pi()
+   afn:e()
+   afn:sqrt(num)
+   afn:now()
+
 #### XSD Datatypes
 
 Jena provides the functions from "[XPath and XQuery Functions and Operators 3.1](https://www.w3.org/TR/xpath-functions-31/)" for the atomic (so not sequences), non-XML-related datatypes expect for the picture string formatting operations (no contribution and no requests so far). It does provide a "afn:sprintf" with the more programmer-centric formatting strings.
