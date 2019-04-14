@@ -44,16 +44,16 @@ Example:
 
 Functions from [Functions in ARQ](https://jena.apache.org/documentation/query/library-function.html) with no SPARQL 1.1 equivalent: 
 
-   afn:bnode(?x)
-   afn:localname(?x)
-   afn:namespace(?x)
-   afn:sprintf(format, v1, v2, ...)
-   afn:min(num1, num2)
-   afn:max(num1, num2)
-   afn:pi()
-   afn:e()
-   afn:sqrt(num)
-   afn:now()
+    afn:bnode(?x)
+    afn:localname(?x)
+    afn:namespace(?x)
+    afn:sprintf(format, v1, v2, ...)
+    afn:min(num1, num2)
+    afn:max(num1, num2)
+    afn:pi()
+    afn:e()
+    afn:sqrt(num)
+    afn:now()
 
 #### XSD Datatypes
 
