@@ -44,8 +44,20 @@ strDT("foo", rdf:langString)
 This special case should be a type error.
 
 ### [18.2.2.6 Translate Graph Patterns](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#sparqlTranslateGraphPatterns)
-- The translation of GroupGraphPattern initialises a variable “FS” but never uses it.
-- The translation of InlineData refers to a production “BindingValue” that does not exist in the grammar. It should be DataBlockValue.
+The translation of GroupGraphPattern initialises a variable “FS” but never uses it.
+
+### [18.2.2.6 Translate Graph Patterns](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#sparqlTranslateGraphPatterns)
+
+Near the end of the section, the translation of inline data should result in a `ToMultiSet(data)`.
+
+Translation of a trailing `VALUES` already uses this form.
+
+> For each `DataBlock`, form a solution mapping from the variable in the corresponding position in list of variables (or single variable), omitting a binding if the `[DataBlockValue](ttps://www.w3.org/TR/sparql11-query/#rDataBlockValue)` is the word `UNDEF`.
+> 
+> Combine each solution mappings into a solution sequence S, and apply `ToMultiSet`.
+> The result is ToMultiset(S)
+
+The text in [18.2.4.3](https://www.w3.org/TR/sparql11-query/#sparqlAlgebraFinalValues) then needs to be aligned: `ToMultiSet(data)` becomes `translate(data)`. 
 
 ### [19.4 Comments](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#grammarComments)
 > Comments in SPARQL queries take the form of '#', outside an IRI or string
