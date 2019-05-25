@@ -1,2 +1,2 @@
-Welcome to the sparql-12 wiki!
+Welcome to the SPARQL 1.2 wiki!
 
