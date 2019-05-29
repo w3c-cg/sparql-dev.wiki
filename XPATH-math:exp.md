@@ -12,7 +12,7 @@ ASK {FILTER(EXP(1) = "2.7182818284590455e0"^^xsd:double)}
 ASK {FILTER(EXP(1.0) = "2.7182818284590455e0"^^xsd:double)}
 ASK {FILTER(EXP(0) = "1.0e0"^^xsd:double)}
 ASK {FILTER(EXP(2) = "7.38905609893065e0"^^xsd:double)}
-ASK {FILTER(EXP((-1) = "0.36787944117144233e0"^^xsd:double)}
+ASK {FILTER(EXP(-1) = "0.36787944117144233e0"^^xsd:double)}
 ASK {FILTER(EXP(PI()) = "23.140692632779267e0"^^xsd:double)}
 ```
 Should return true
