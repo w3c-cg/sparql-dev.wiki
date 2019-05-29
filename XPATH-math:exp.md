@@ -1,0 +1,18 @@
+### exp
+
+Signature
+```
+ xsd:double  EXP (numeric)
+```
+The result is the mathematical constant e raised to the power of $arg, as defined in the [IEEE 754-2008] specification of the exp function applied to 64-bit binary floating point values. 
+
+This function is the same as math:exp.
+```sparql
+ASK {FILTER(EXP(1) = "2.7182818284590455e0"^^xsd:double)}
+ASK {FILTER(EXP(1.0) = "2.7182818284590455e0"^^xsd:double)}
+```
+Should return true
+
+`exp()` called without a variable/value should be a parse error.
+
+`exp()` cast with a numeric should have an attempted cast to the xsd:double. 
