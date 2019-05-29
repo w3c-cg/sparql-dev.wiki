@@ -1,14 +1,14 @@
 The new functions in [XPath 3.1](https://www.w3.org/TR/xpath-functions/) 
 The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55) and [32](https://github.com/w3c/sparql-12/issues/32)
 
-| Function      | Sparql 1.1    | Candidate  | Note |
+| Function      | SPARQL 1.1    | Candidate  | Note |
 | ------------- | ------------- | ------------- |------------- |
 | **[Accessors](https://www.w3.org/TR/xpath-functions/#accessors)** ||||
 | [fn:node-name](https://www.w3.org/TR/xpath-functions/#func-node-name)  | x   |NO| nodes are not a relevant concept |
-| [fn:func-nilled](https://www.w3.org/TR/xpath-functions/#func-nilled) | x   | NO|closed is just a UNDEF value |
-| [fn:func-string](https://www.w3.org/TR/xpath-functions/#func-string) | STR? | NO| STR is the appropriate adaptation |
+| [fn:func-nilled](https://www.w3.org/TR/xpath-functions/#func-nilled) | x   | NO|closed is just a `UNDEF` value |
+| [fn:func-string](https://www.w3.org/TR/xpath-functions/#func-string) | [STR](https://www.w3.org/TR/sparql11-query/#func-str)? | NO| `STR` is the appropriate adaptation |
 | [fn:data](https://www.w3.org/TR/xpath-functions/#func-data) | x | NO| does not seem to apply |
-| [fn:base-uri](https://www.w3.org/TR/xpath-functions/#func-data) | x | NO| While there is a BASE in the query string there is no BASE concept for a Triple Store |
+| [fn:base-uri](https://www.w3.org/TR/xpath-functions/#func-data) | x | NO| While there is a `BASE` in the query string there is no `BASE` concept for a Triple Store |
 | [fn:document-uri](https://www.w3.org/TR/xpath-functions/#func-document-uri)| X | NO| |
 | **[Errors and diagnostics](https://www.w3.org/TR/xpath-functions/#errors-and-diagnostics)** ||||
 | [fn:error](https://www.w3.org/TR/xpath-functions/#func-error) |
@@ -39,8 +39,8 @@ The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55)
 | *[Formatting numbers](https://www.w3.org/TR/xpath-functions/#formatting-numbers)*| ------------- | ------------- | 
 | [fn:format-number](https://www.w3.org/TR/xpath-functions/#func-format-number)|
 | *[Trigonometric and exponential functions ](https://www.w3.org/TR/xpath-functions/#trigonometry)* |
-| [math:pi](https://www.w3.org/TR/xpath-functions/#func-math-pi)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:PI)| easy to do, note exact value expected This function returns the xs:double value whose lexical representation is 3.141592653589793e0 |
-| [math:exp](https://www.w3.org/TR/xpath-functions/#func-math-exp)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp)| implemented in most languages as specified. Works on 64 bit float value as IEEE 754-2008. Do we autocast to xsd:double? What is the result of the empty function? error or UNDEF?  |
+| [math:pi](https://www.w3.org/TR/xpath-functions/#func-math-pi)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:PI)| easy to do, note exact value expected This function returns the `xsd:double` value whose lexical representation is `3.141592653589793e0` |
+| [math:exp](https://www.w3.org/TR/xpath-functions/#func-math-exp)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp)| implemented in most languages as specified. Works on 64 bit float value as IEEE 754-2008. Do we autocast to `xsd:double`? What is the result of the empty function? error or `UNDEF`?  |
 | [math:exp10](https://www.w3.org/TR/xpath-functions/#func-math-exp10)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp10) |
 | [math:log](https://www.w3.org/TR/xpath-functions/#func-math-log)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:log)
 | [math:log10](https://www.w3.org/TR/xpath-functions/#func-math-log10)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:log10)|
