@@ -8,8 +8,8 @@ The result is the mathematical constant e raised to the power of $arg, as define
 
 This function is the same as math:exp.
 ```sparql
-ASK {FILTER(EXP(1.0) > "2.718281828459045"^^xsd:double)}
-ASK {FILTER(EXP(1.0) < "2.718281828459046"^^xsd:double)}
+ASK {FILTER(EXP(1.0) >= "2.718281828459045"^^xsd:double)}
+ASK {FILTER(EXP(1.0) <= "2.718281828459046"^^xsd:double)}
 ASK {FILTER(EXP(0) = "1.0e0"^^xsd:double)}
 ASK {FILTER(EXP(2.0) = "7.38905609893065e0"^^xsd:double)}
 ASK {FILTER(EXP(2) = "7.38905609893065e0"^^xsd:double)}
