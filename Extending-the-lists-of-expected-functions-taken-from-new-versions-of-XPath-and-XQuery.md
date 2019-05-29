@@ -41,15 +41,15 @@ The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55)
 | [math:pi](https://www.w3.org/TR/xpath-functions/#func-math-pi)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:PI)| easy to do, note exact value expected This function returns the xs:double value whose lexical representation is 3.141592653589793e0 |
 | [math:exp](https://www.w3.org/TR/xpath-functions/#func-math-exp)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp)| implemented in most languages as specified. Works on 64 bit float value as IEEE 754-2008. Do we autocast to xsd:double? What is the result of the empty function? error or UNDEF?  |
 | [math:exp10](https://www.w3.org/TR/xpath-functions/#func-math-exp10)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp10) |
-| [math:log](https://www.w3.org/TR/xpath-functions/#func-math-log)|
-| [math:log10](https://www.w3.org/TR/xpath-functions/#func-math-log10)|
-| [math:pow](https://www.w3.org/TR/xpath-functions/#func-math-pow)|
-| [math:sqrt](https://www.w3.org/TR/xpath-functions/#func-math-sqrt)|
-| [math:sin](https://www.w3.org/TR/xpath-functions/#func-math-sin)|
-| [math:cos](https://www.w3.org/TR/xpath-functions/#func-math-cos)|
-| [math:tan](https://www.w3.org/TR/xpath-functions/#func-math-tan)|
-| [math:asin](https://www.w3.org/TR/xpath-functions/#func-math-asin)|
-| [math:acos](https://www.w3.org/TR/xpath-functions/#func-math-acos)|
-| [math:atan](https://www.w3.org/TR/xpath-functions/#func-math-atan)|
+| [math:log](https://www.w3.org/TR/xpath-functions/#func-math-log)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:log)
+| [math:log10](https://www.w3.org/TR/xpath-functions/#func-math-log10)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:log10)|
+| [math:pow](https://www.w3.org/TR/xpath-functions/#func-math-pow)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:pow)|
+| [math:sqrt](https://www.w3.org/TR/xpath-functions/#func-math-sqrt)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:sqrt)
+| [math:sin](https://www.w3.org/TR/xpath-functions/#func-math-sin)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:sin)|
+| [math:cos](https://www.w3.org/TR/xpath-functions/#func-math-cos)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:cos) |
+| [math:tan](https://www.w3.org/TR/xpath-functions/#func-math-tan)|x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:tan) |
+| [math:asin](https://www.w3.org/TR/xpath-functions/#func-math-asin)|x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:asin) |
+| [math:acos](https://www.w3.org/TR/xpath-functions/#func-math-acos)|x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:acos) |
+| [math:atan](https://www.w3.org/TR/xpath-functions/#func-math-atan)|x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:atan) |
 | [math:atan2](https://www.w3.org/TR/xpath-functions/#func-math-atan2)|
 
