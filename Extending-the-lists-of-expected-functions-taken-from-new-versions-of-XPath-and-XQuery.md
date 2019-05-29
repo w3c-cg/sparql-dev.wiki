@@ -39,7 +39,7 @@ The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55)
 | [fn:format-number](https://www.w3.org/TR/xpath-functions/#func-format-number)|
 | [Trigonometric and exponential functions ](https://www.w3.org/TR/xpath-functions/#trigonometry)|
 | [math:pi](https://www.w3.org/TR/xpath-functions/#func-math-pi)| x | YES| easy to do, note exact value expected This function returns the xs:double value whose lexical representation is 3.141592653589793e0 |
-| [math:exp](https://www.w3.org/TR/xpath-functions/#func-math-exp)| x | YES| implemented in most languages as specified. Note 64 bit float value so an issue for JS |
+| [math:exp](https://www.w3.org/TR/xpath-functions/#func-math-exp)| x | YES| implemented in most languages as specified. Note 64 bit float value as IEEE 754-2008   |
 | [math:exp10](https://www.w3.org/TR/xpath-functions/#func-math-exp10)|
 | [math:log](https://www.w3.org/TR/xpath-functions/#func-math-log)|
 | [math:log10](https://www.w3.org/TR/xpath-functions/#func-math-log10)|
