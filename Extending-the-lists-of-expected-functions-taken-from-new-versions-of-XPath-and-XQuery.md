@@ -13,7 +13,7 @@ The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55)
 | ERROR | ------------- | ------------- |
 | [fn:error](https://www.w3.org/TR/xpath-functions/#func-error) |
 |  [fn:trace](https://www.w3.org/TR/xpath-functions/#func-trace)             |            
-| MATH | ------------- | ------------- |
+| [Arithmetic operators on numeric values ](https://www.w3.org/TR/xpath-functions/#op.numeric) | ------------- | ------------- |
 | [op:numeric-add](https://www.w3.org/TR/xpath-functions/#func-numeric-add) |
 | [op:numeric-subtract](https://www.w3.org/TR/xpath-functions/#func-numeric-subtract) |
 | [op:numeric-multiply](https://www.w3.org/TR/xpath-functions/#func-numeric-multiply) |
