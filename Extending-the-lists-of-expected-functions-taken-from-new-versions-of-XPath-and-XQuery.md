@@ -1,15 +1,15 @@
 The new functions in [XPath 3.1](https://www.w3.org/TR/xpath-functions/) 
 The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55) and [32](https://github.com/w3c/sparql-12/issues/32)
 
-| Function      | Sparql 1.1    | Candidate ?   |
-| ------------- | ------------- | ------------- |
-| Accessors | ------------- | ------------- |
-| [fn:node-name](https://www.w3.org/TR/xpath-functions/#func-node-name)  | x   |NO: nodes are not a relevant concept |
-| [fn:func-nilled](https://www.w3.org/TR/xpath-functions/#func-nilled) | x   | NO: closed is just a UNDEF value |
-| [fn:func-string](https://www.w3.org/TR/xpath-functions/#func-string) | STR? | NO: STR is the appropriate adaptation |
-| [fn:data](https://www.w3.org/TR/xpath-functions/#func-data) | x | NO: does not seem to apply |
-| [fn:base-uri](https://www.w3.org/TR/xpath-functions/#func-data) | x | NO: While there is a BASE in the query string there is no BASE concept for a Triple Store |
-| [fn:document-uri](https://www.w3.org/TR/xpath-functions/#func-document-uri)| X | NO: |
+| Function      | Sparql 1.1    | Candidate  | Note |
+| ------------- | ------------- | ------------- |------------- |
+| Accessors | ------------- | ------------- |------------- |
+| [fn:node-name](https://www.w3.org/TR/xpath-functions/#func-node-name)  | x   |NO| nodes are not a relevant concept |
+| [fn:func-nilled](https://www.w3.org/TR/xpath-functions/#func-nilled) | x   | NO|closed is just a UNDEF value |
+| [fn:func-string](https://www.w3.org/TR/xpath-functions/#func-string) | STR? | NO| STR is the appropriate adaptation |
+| [fn:data](https://www.w3.org/TR/xpath-functions/#func-data) | x | NO| does not seem to apply |
+| [fn:base-uri](https://www.w3.org/TR/xpath-functions/#func-data) | x | NO| While there is a BASE in the query string there is no BASE concept for a Triple Store |
+| [fn:document-uri](https://www.w3.org/TR/xpath-functions/#func-document-uri)| X | NO| |
 | ERROR | ------------- | ------------- |
 | [fn:error](https://www.w3.org/TR/xpath-functions/#func-error) |
 |  [fn:trace](https://www.w3.org/TR/xpath-functions/#func-trace)             |            
@@ -22,3 +22,34 @@ The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55)
 | [op:numeric-mod](https://www.w3.org/TR/xpath-functions/#func-numeric-mod) |
 | [op:numeric-unary-plus](https://www.w3.org/TR/xpath-functions/#func-numeric-unary-plus) |
 | [op:numeric-unary-minus](https://www.w3.org/TR/xpath-functions/#func-numeric-minus) |
+| [ Comparison operators on numeric values ](https://www.w3.org/TR/xpath-functions/#comp.numeric)| ------------- | ------------- |
+| [op:numeric-equal](https://www.w3.org/TR/xpath-functions/#func-numeric-equal)|
+| [op:numeric-less-than](https://www.w3.org/TR/xpath-functions/#func-numeric-less-than)|
+| [op:numeric-greater-than](https://www.w3.org/TR/xpath-functions/#func-numeric-greater-than)|
+| [ Functions on numeric values  ](https://www.w3.org/TR/xpath-functions/#numeric-value-functions)| ------------- | ------------- |
+| [fn:abs](https://www.w3.org/TR/xpath-functions/#func-abs)|
+| [fn:ceiling](https://www.w3.org/TR/xpath-functions/#func-ceiling)|
+| [fn:floor](https://www.w3.org/TR/xpath-functions/#func-floor)|
+| [fn:round](https://www.w3.org/TR/xpath-functions/#func-round)|
+| [fn:round-half-to-even](https://www.w3.org/TR/xpath-functions/#func-round-half-to-even)|
+| [ Parsing numbers values  ](https://www.w3.org/TR/xpath-functions/#parsing-numbers)| ------------- | ------------- |
+| [fn:number](https://www.w3.org/TR/xpath-functions/#func-number)|
+| [Formatting integers ](https://www.w3.org/TR/xpath-functions/#formatting-integers)| ------------- | ------------- | | [fn:format-integer ](https://www.w3.org/TR/xpath-functions/#func-format-integer)|
+| [Formatting numbers](https://www.w3.org/TR/xpath-functions/#formatting-numbers)| ------------- | ------------- | 
+| [fn:format-number](https://www.w3.org/TR/xpath-functions/#func-format-number)|
+| [Trigonometric and exponential functions ](https://www.w3.org/TR/xpath-functions/#trigonometry)|
+| [math:pi](https://www.w3.org/TR/xpath-functions/#func-math-pi)| x | YES| easy to do, note exact value expected This function returns the xs:double value whose lexical representation is 3.141592653589793e0 |
+| [math:exp](https://www.w3.org/TR/xpath-functions/#func-math-exp)| x | YES| implemented in most languages as specified. Note 64 bit float value so an issue for JS |
+| [math:exp10](https://www.w3.org/TR/xpath-functions/#func-math-exp10)|
+| [math:log](https://www.w3.org/TR/xpath-functions/#func-math-log)|
+| [math:log10](https://www.w3.org/TR/xpath-functions/#func-math-log10)|
+| [math:pow](https://www.w3.org/TR/xpath-functions/#func-math-pow)|
+| [math:sqrt](https://www.w3.org/TR/xpath-functions/#func-math-sqrt)|
+| [math:sin](https://www.w3.org/TR/xpath-functions/#func-math-sin)|
+| [math:cos](https://www.w3.org/TR/xpath-functions/#func-math-cos)|
+| [math:tan](https://www.w3.org/TR/xpath-functions/#func-math-tan)|
+| [math:asin](https://www.w3.org/TR/xpath-functions/#func-math-asin)|
+| [math:acos](https://www.w3.org/TR/xpath-functions/#func-math-acos)|
+| [math:atan](https://www.w3.org/TR/xpath-functions/#func-math-atan)|
+| [math:atan2](https://www.w3.org/TR/xpath-functions/#func-math-atan2)|
+
