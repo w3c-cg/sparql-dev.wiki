@@ -4,7 +4,7 @@ Signature
 ```
  xsd:double  LOG (numeric)
 ```
-The result is the mathematical constant e raised to the power of $arg, as defined in the [IEEE 754-2008] specification of the exp function applied to 64-bit binary floating point values. 
+The result is the mathematical constant e raised to the power of $arg, as defined in the [IEEE 754-2008] specification of the log function applied to 64-bit binary floating point values. 
 
 This function is equivalent to as math:log.
 ```sparql
