@@ -2,7 +2,7 @@
 
 Signature
 ```
- xsd:double  pow ($x as xsd:double?, $y as xsd:numeric)
+ xsd:double  POW ($x as xsd:double?, $y as xsd:numeric)
 ```
 
 If $y is an instance of xsd:integer, the result is $x raised to the power of $y as defined in the [IEEE 754-2008] specification of the pown function applied to a 64-bit binary floating point value and an integer.
