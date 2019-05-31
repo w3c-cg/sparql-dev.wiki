@@ -63,7 +63,7 @@ The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55)
 | [fn:collation-key](https://www.w3.org/TR/xpath-functions/#func-collation-key) | | | |
 | [fn:contains-token](https://www.w3.org/TR/xpath-functions/#func-contains-token) | | | |
 | [fn:concat](https://www.w3.org/TR/xpath-functions/#func-concat) | [CONCAT](https://www.w3.org/TR/sparql11-query/#func-concat) | | |
-| [fn:string-join](https://www.w3.org/TR/xpath-functions/#func-string-join) | | | |
+| [fn:string-join](https://www.w3.org/TR/xpath-functions/#func-string-join) | [GROUP_CONCAT](https://www.w3.org/TR/sparql11-query/#defn_aggGroupConcat) | | Depends on multi return functions if this needs to be added elsewhere in some way.|
 | [fn:substring](https://www.w3.org/TR/xpath-functions/#func-substring) | [SUBSTR](https://www.w3.org/TR/sparql11-query/#func-substr) | | |
 | [fn:string-length](https://www.w3.org/TR/xpath-functions/#func-string-length) | [STRLEN](https://www.w3.org/TR/sparql11-query/#func-strlen) | | |
 | [fn:normalize-space](https://www.w3.org/TR/xpath-functions/#func-normalize-space) | x | | |
