@@ -454,4 +454,89 @@ The `query.pp.contexts` [server property](https://www.stardog.com/docs/#_stardog
 ## Virtuoso
 
 ### Anytime queries
-Return partial evaluation results if a time limit reached. Works for aggregates, where it can be used to return, for example, the count of matching values found within the time limit. Activated via `&timeout=xxxx` request parameter in the SPARQL protocol. Partial results are indicated by the presence of certain HTTP headers. [Documentation](http://docs.openlinksw.com/virtuoso/anytimequeries/)
+
+Return partial evaluation results if a time limit reached. Works for aggregates, where it can be used to return, for example, the count of matching values found within the time limit. Activated via `&timeout=xxxx` request parameter in the SPARQL protocol.
+Partial results are indicated by the presence of certain HTTP headers. [Documentation](http://docs.openlinksw.com/virtuoso/anytimequeries/)
+
+### Backquoted expressions in BGPs
+
+In triple patterns, graphs, subjects, predicates and objects can be expressions.
+The beginning and end of such an expression is marked by backquotes.
+The semantics is trivial: any backquoted epxression `expr` is replaced with a unique blank node `_:x` and a `FILTER (_:x = (expr))` is added to the context BGP 
+
+### Backquoted expressions in constructor templates
+
+Like backquoted expressions in BGPs, expressions are allowed in constructor templates.
+The order/count of calculations of these expressions is fully arbitrary.
+
+### Property variables
+
+In any place where SPARQL allows the use of expressions or backquoted expressions, there may be expressions of form `?var +> qNameOfProperty` and `?var *> qNameOfProperty` .
+This is syntax sugar for accessing properties of subjects.
+Every `?var +> qNameOfProperty` is replaced with use of plain variable `?x` with name composed from `var` and `qNameOfProperty`,
+and the group pattern related to the scope of the ?x is extended with triple pattern `?var qNameOfProperty ?x .`, but it is extended this vay only once per scope regardless number of uses of expression `?var +> qNameOfProperty` inside the scope .
+Every `?var *> qNameOfProperty` is replaced in a similar way but the group pattern is extended with `OPTIONAL { ?var qNameOfProperty ?x . }` .
+The left hand of +> and *> can in turn be "property variable", so `+>` and `*>` can be "chained".
+Property variables were especially useful in pre-SPARQL-1.0 and pre-SPARQL-1.1 times, i.e., before property paths of SPARQL 1.1; they are still convenient when the query contains "interesting" joins and filters to find relevant subjects and "boring" retrieval of numerous property values of that subjects.
+
+### NOT FROM and NOT FROM NAMED
+
+In absence of FROM/FROM NAMED, Virtuoso uses all available graphs as a dataset. `NOT FROM <iri>` excludes some specific graph from the default graph of the dataset, ditto `NOT FROM NAMED <iri>`.
+
+### OPTION list
+
+Every triple pattern may get a list of compiler options as `OPTION ( comma-delimited-list )` placed after last field of triple.
+Options are used to provide hits for SQL optimizer or details about inference, free-text, geo/spatial, transitive execution etc.
+Similar lists of options are supported for subqueries (mostly SQL and transitive execution) and for FROM/FROM NAMED clauses (mostly details of downloading of external documents on the fly).
+Option list can be placed after `SERVICE service-iri` without the `OPTION` keyword.
+
+### Compiler directives
+
+At the very beginning of the query, `define prefix:localname literal` is some server-specific directive. (Some of these directives may appear as items of `OPTION` lists too.)
+
+### ASSUME optimization hints
+
+The clause `ASSUME ( boolean-expr )` is allowed in any place where `FILTER ( boolean-expr )` is allowed.
+Unlike `FILTER` that should be checked to restrict the result set, `ASSUME` expression is a "promise" of the application developer to the SPARQL optimizer.
+The developer promises to the optimizer that the graphs of the dataset has such actual content at the time of query execution that any solution will make the expression true.
+The becavior of SPARQL processor is undefined on any data that may turn any ASSUME expression to `false` or error.
+`ASSUME` is not an assertion: in case of false `ASSUME`, the query MAY fail but it don't HAVE TO.
+SPARQL processor may silently ignore any or all `ASSUME` expressions.
+
+### External parameters
+
+If variable name begins with colon, then it is an external parameter.
+The prefixes `?:` or `$:` are stripped of by SPARQL compiler and the rest of the name is treated as a name of host language, unchanged.
+As the host language may permit more characters for writing names, the part of variable name after `?:` may not match the syntax for SPARQL variables.
+Say, if SPARQL query may be part of SQL query or SQL stored procedure then `?:variable`, `?::ODBC_parameter` and `?:"variable with weird name"` are all valid.
+
+### EXTRACT FROM CONSTRUCT
+
+The clause `EXTRACT { group-pattern-E } FROM CONSTRUCT { ctor-template-1 } WHERE { group-pattern-1 } UNION CONSTRUCT { ctor-template-2 } WHERE { group-pattern-2 } UNION... `
+means:
+(1) create a new empty "private" graph (maybe a "virtual" one, partially or as a whole);
+(2) store the result of execution of every CONSTRUCT { ctor-template-i } WHERE { group-pattern-i } into that graph;
+(3) calculate the solutions matching `group-pattern-E` over that graph, these solutions are the outcome of the whole clause;
+(4) mark the graph for an eventual garbage collection.
+The use of graph group pattern in `group-pattern-E` is not permitted.
+In the list of `CONSTRUCT`-s, a keyword `STORAGE` is a shorthand for `CONSTRUCT { ?s ?p ?o } WHERE { ?s ?p ?o }`, i.e. the `group-pattern-E` should have access to the context dataset too.
+
+### RDF Views
+
+The RDF storage may consist of mix of "physical triples", storead as usual, and "virtual triples", composed on demand from relational tables or views.
+The mapping of relational data to RDF and back is described by a hierarchy of so-called "quad maps", there's a rich DDL for that purpose. SPARQL compiler chose the appropriate quad maps automatically analyzing the query, but the SPARQL syntax is also extended by
+`QUAD MAP list-of-IRIs-of-quad-maps-to-use { body-of-group-pattern }` syntax.
+
+### Macro
+
+The query may have a list of macro definitions between preamble and the body of the query.
+
+`DEFMACRO macro-iri ( parameter-names ) macro-body` makes an expression macro if `macro-body` is an expression or a group pattern macro if `macro-body` is a group pattern.
+When defined, `macro-iri ( parameter-values )` can be used in any place where expression or a group pattern is permitted.
+The notation `MACRO macro-iri ( parameter-values )` can be used for macro invocation, to make things clear on syntactically unambiguous.
+
+`DEFMACRO macro-iri { subject predicate object } macro-body` makes a macro that is instantiated when a triple pattern matches the `subject predicate object` template of a macro, i.e. when every constant in template of the macro presents in same position of a triple pattern.
+Typical use case is "magic predicate" when subject and object are variables and predicate is the only constant of the template, but there may be "magic subjects" or magic combinations of fields, such as `?s rdf:type <my-magic-type-name>` used to enumerate subjects matching some criterion.
+`DEFMACRO macro-iri GRAPH graph { subject predicate object } macro-body` and `DEFMACRO macro-iri DEFAULT GRAPH { subject predicate object } macro-body` variants are for use cases where graph is important.
+
+Macro may refer to macro defined before, named libraries of macro can be created, imported to each other and of course used in queries.
