@@ -46,7 +46,7 @@ The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55)
 | [math:log10](https://www.w3.org/TR/xpath-functions/#func-math-log10)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:log10)| See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:log10) |
 | [math:pow](https://www.w3.org/TR/xpath-functions/#func-math-pow)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:pow)| See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:pow) |
 | [math:sqrt](https://www.w3.org/TR/xpath-functions/#func-math-sqrt)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:sqrt) |See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:sqrt)|
-| [math:sin](https://www.w3.org/TR/xpath-functions/#func-math-sin)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:sin)| 
+| [math:sin](https://www.w3.org/TR/xpath-functions/#func-math-sin)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:sin)| See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:sin) |
 | [math:cos](https://www.w3.org/TR/xpath-functions/#func-math-cos)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:cos) |
 | [math:tan](https://www.w3.org/TR/xpath-functions/#func-math-tan)|x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:tan) |
 | [math:asin](https://www.w3.org/TR/xpath-functions/#func-math-asin)|x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:asin) |
