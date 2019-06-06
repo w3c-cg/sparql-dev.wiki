@@ -2,11 +2,11 @@
 
 Signature
 ```
- xsd:double  sqroot (xsd:double)
+ xsd:double  sqrt (xsd:double)
 ```
 The result is the mathematical non-negative square root of $arg as defined in the [IEEE 754-2008] specification of the squareRoot function applied to 64-bit binary floating point values. 
 
-This function is equivalent to as [math:sqroot](https://www.w3.org/TR/xpath-functions/#func-math-sqroot).
+This function is equivalent to as [math:sqrt](https://www.w3.org/TR/xpath-functions/#func-math-sqrt).
 ```sparql
 
 ASK {FILTER(SQRT("0.0e0) = "0.0e0"^^xsd:double)}
