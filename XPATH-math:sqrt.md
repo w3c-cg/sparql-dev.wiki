@@ -9,11 +9,11 @@ The result is the mathematical non-negative square root of $arg as defined in th
 This function is equivalent to as [math:sqrt](https://www.w3.org/TR/xpath-functions/#func-math-sqrt).
 ```sparql
 
-ASK {FILTER(SQRT("0.0e0) = "0.0e0"^^xsd:double)}
-ASK {FILTER(SQRT("-0.0e0) = "-0.0e0"^^xsd:double)}
-ASK {FILTER(SQRT("1.0e6) = "1.0e3"^^xsd:double)}
-ASK {FILTER(SQRT("2.0e0) = "1.4142135623730951e0"^^xsd:double)}
-ASK {FILTER(SQRT("-2.0e0) = "NaN"^^xsd:double)}
+ASK {FILTER(SQRT("0.0e0"^^xsd:double) = "0.0e0"^^xsd:double)}
+ASK {FILTER(SQRT("-0.0e0"^^xsd:double) = "-0.0e0"^^xsd:double)}
+ASK {FILTER(SQRT("1.0e6"^^xsd:double) = "1.0e3"^^xsd:double)}
+ASK {FILTER(SQRT("2.0e0"^^xsd:double) = "1.4142135623730951e0"^^xsd:double)}
+ASK {FILTER(SQRT("-2.0e0"^^xsd:double) = "NaN"^^xsd:double)}
 ASK {FILTER(SQRT("NaN"^^xsd:double) = "NaN"^^xsd:double)}
 ASK {FILTER(SQRT("INF"^^xsd:double) = "INF"^^xsd:double)}
 ASK {FILTER(SQRT("-INF"^^xsd:double) = "NaN"^^xsd:double)} 
