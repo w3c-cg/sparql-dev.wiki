@@ -15,14 +15,14 @@ The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55)
 |  [fn:trace](https://www.w3.org/TR/xpath-functions/#func-trace)             |
 | **[Functions and operators on numerics](https://www.w3.org/TR/xpath-functions/#numeric-functions)** | | | |
 | *[Arithmetic operators on numeric values](https://www.w3.org/TR/xpath-functions/#op.numeric)* | ------------- | ------------- |
-| [op:numeric-add](https://www.w3.org/TR/xpath-functions/#func-numeric-add) |
-| [op:numeric-subtract](https://www.w3.org/TR/xpath-functions/#func-numeric-subtract) |
-| [op:numeric-multiply](https://www.w3.org/TR/xpath-functions/#func-numeric-multiply) |
-| [op:numeric-divide](https://www.w3.org/TR/xpath-functions/#func-divide) |
+| [op:numeric-add](https://www.w3.org/TR/xpath-functions/#func-numeric-add) | [A+B](https://www.w3.org/TR/sparql11-query/#ebv)
+| [op:numeric-subtract](https://www.w3.org/TR/xpath-functions/#func-numeric-subtract) | [A-B](https://www.w3.org/TR/sparql11-query/#ebv)
+| [op:numeric-multiply](https://www.w3.org/TR/xpath-functions/#func-numeric-multiply) | [A*B](https://www.w3.org/TR/sparql11-query/#ebv)
+| [op:numeric-divide](https://www.w3.org/TR/xpath-functions/#func-divide) | [A/B](https://www.w3.org/TR/sparql11-query/#ebv) | |numeric; but xsd:decimal if both operands are xsd:integer|
 | [op:numeric-integer-divide](https://www.w3.org/TR/xpath-functions/#func-integer-divide) |
-| [op:numeric-mod](https://www.w3.org/TR/xpath-functions/#func-numeric-mod) |
-| [op:numeric-unary-plus](https://www.w3.org/TR/xpath-functions/#func-numeric-unary-plus) |
-| [op:numeric-unary-minus](https://www.w3.org/TR/xpath-functions/#func-numeric-minus) |
+| [op:numeric-mod](https://www.w3.org/TR/xpath-functions/#func-numeric-mod) | X | YES |
+| [op:numeric-unary-plus](https://www.w3.org/TR/xpath-functions/#func-numeric-unary-plus) | [+A](https://www.w3.org/TR/sparql11-query/#ebv)
+| [op:numeric-unary-minus](https://www.w3.org/TR/xpath-functions/#func-numeric-minus) | [-+](https://www.w3.org/TR/sparql11-query/#ebv)
 | *[Comparison operators on numeric values](https://www.w3.org/TR/xpath-functions/#comp.numeric)*| ------------- | ------------- |
 | [op:numeric-equal](https://www.w3.org/TR/xpath-functions/#func-numeric-equal)|
 | [op:numeric-less-than](https://www.w3.org/TR/xpath-functions/#func-numeric-less-than)|
