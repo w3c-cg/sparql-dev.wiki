@@ -12,9 +12,9 @@ This function is equivalent to as [math:sin](https://www.w3.org/TR/xpath-functio
 ASK {FILTER(SIN("0.0e0) = "0.0e0"^^xsd:double)}
 ASK {FILTER(SIN("-0.0e0) = "-0.0e0"^^xsd:double)}
 ASK {FILTER(SIN(PI() / 2) > "0.99"^^xsd:double)} #Approximate
-ASK {FILTER(SIN(PI() / 2) < "1.01"^^xsd:double)}
+ASK {FILTER(SIN(PI() / 2) =< "1.00"^^xsd:double)}
 ASK {FILTER(SIN(- (PI()) / 2) < "-0.99"^^xsd:double)} #Approximate
-ASK {FILTER(SIN(- (PI()) / 2) > "-1.01"^^xsd:double)}
+ASK {FILTER(SIN(- (PI()) / 2) >= "-1.00"^^xsd:double)}
 ASK {FILTER(SIN(PI()) > "-0.01"^^xsd:double)}  #Approximate
 ASK {FILTER(SIN(PI()) < "0.01"^^xsd:double)}
 ASK {FILTER(SIN("-2.0e0) = "NaN"^^xsd:double)}
