@@ -39,15 +39,16 @@ The issues in our issue tracker [55](https://github.com/w3c/sparql-12/issues/55)
 | *[Formatting numbers](https://www.w3.org/TR/xpath-functions/#formatting-numbers)*| ------------- | ------------- | 
 | [fn:format-number](https://www.w3.org/TR/xpath-functions/#func-format-number)|
 | *[Trigonometric and exponential functions ](https://www.w3.org/TR/xpath-functions/#trigonometry)* |
-| [math:pi](https://www.w3.org/TR/xpath-functions/#func-math-pi)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:PI)| See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:PI) |
-| [math:exp](https://www.w3.org/TR/xpath-functions/#func-math-exp)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp)| See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:exp)  |
-| [math:exp10](https://www.w3.org/TR/xpath-functions/#func-math-exp10)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp10) | See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:exp10) |
-| [math:log](https://www.w3.org/TR/xpath-functions/#func-math-log)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:log) | See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:log) |
-| [math:log10](https://www.w3.org/TR/xpath-functions/#func-math-log10)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:log10)| See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:log10) |
-| [math:pow](https://www.w3.org/TR/xpath-functions/#func-math-pow)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:pow)| See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:pow) |
-| [math:sqrt](https://www.w3.org/TR/xpath-functions/#func-math-sqrt)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:sqrt) |See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:sqrt)|
-| [math:sin](https://www.w3.org/TR/xpath-functions/#func-math-sin)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:sin)| See proto spec(https://github.com/w3c/sparql-12/wiki/XPATH-math:sin) |
-| [math:cos](https://www.w3.org/TR/xpath-functions/#func-math-cos)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:cos) |
+| [math:pi](https://www.w3.org/TR/xpath-functions/#func-math-pi)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:PI)| [See proto spec](https://github.com/w3c/sparql-12/wiki/XPATH-math:PI) |
+| [math:exp](https://www.w3.org/TR/xpath-functions/#func-math-exp)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp)| [See proto spec](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp)  |
+| [math:exp10](https://www.w3.org/TR/xpath-functions/#func-math-exp10)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp10) | [See proto spec](https://github.com/w3c/sparql-12/wiki/XPATH-math:exp10) |
+| [math:log](https://www.w3.org/TR/xpath-functions/#func-math-log)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:log) | [See proto spec](https://github.com/w3c/sparql-12/wiki/XPATH-math:log) |
+| [math:log10](https://www.w3.org/TR/xpath-functions/#func-math-log10)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:log10)| [See proto spec](https://github.com/w3c/sparql-12/wiki/XPATH-math:log10) |
+| [math:pow](https://www.w3.org/TR/xpath-functions/#func-math-pow)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:pow)| [See proto spec](https://github.com/w3c/sparql-12/wiki/XPATH-math:pow) |
+| [math:sqrt](https://www.w3.org/TR/xpath-functions/#func-math-sqrt)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:sqrt) |[See proto spec](https://github.com/w3c/sparql-12/wiki/XPATH-math:sqrt)|
+| [math:sin](https://www.w3.org/TR/xpath-functions/#func-math-sin)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:sin)| [See proto spec](https://github.com/w3c/sparql-12/wiki/XPATH-math:sin) |
+| [math:cos](https://www.w3.org/TR/xpath-functions/#func-math-cos)| x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:cos) | [See proto spec](https://github.com/w3c/sparql-12/wiki/XPATH-math:sin) |
+
 | [math:tan](https://www.w3.org/TR/xpath-functions/#func-math-tan)|x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:tan) |
 | [math:asin](https://www.w3.org/TR/xpath-functions/#func-math-asin)|x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:asin) |
 | [math:acos](https://www.w3.org/TR/xpath-functions/#func-math-acos)|x | [YES](https://github.com/w3c/sparql-12/wiki/XPATH-math:acos) |
