@@ -8,7 +8,7 @@
 * [Comunica](Inventory-of-existing-extensions-to-SPARQL-1.1#comunica)
 * [Stardog](Inventory-of-existing-extensions-to-SPARQL-1.1#stardog)
 * [Virtuoso](Inventory-of-existing-extensions-to-SPARQL-1.1#virtuoso)
-* [OPT+](Inventory-of-existing-extensions-to-SPARQL-1.1#OPT+)
+* [OPT+](Inventory-of-existing-extensions-to-SPARQL-1.1#opt)
 
 ## Eclipse RDF4J
 
