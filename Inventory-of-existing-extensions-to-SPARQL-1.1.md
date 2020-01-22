@@ -8,6 +8,7 @@
 * [Comunica](Inventory-of-existing-extensions-to-SPARQL-1.1#comunica)
 * [Stardog](Inventory-of-existing-extensions-to-SPARQL-1.1#stardog)
 * [Virtuoso](Inventory-of-existing-extensions-to-SPARQL-1.1#virtuoso)
+* [OPT+](Inventory-of-existing-extensions-to-SPARQL-1.1#OPT+)
 
 ## Eclipse RDF4J
 
@@ -540,3 +541,7 @@ Typical use case is "magic predicate" when subject and object are variables and 
 `DEFMACRO macro-iri GRAPH graph { subject predicate object } macro-body` and `DEFMACRO macro-iri DEFAULT GRAPH { subject predicate object } macro-body` variants are for use cases where graph is important.
 
 Macro may refer to macro defined before, named libraries of macro can be created, imported to each other and of course used in queries.
+
+## OPT+
+
+See [Sijin Cheng and Olaf Hartig: OPT+: A Monotonic Alternative to OPTIONAL in SPARQL](https://doi.org/10.13052/jwe1540-9589.18135)
