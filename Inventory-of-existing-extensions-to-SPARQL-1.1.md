@@ -27,7 +27,7 @@ Examples:
 
 ### GeoSPARQL operators
 
-See GeSPARQL specs
+See GeoSPARQL specs
 
 ### full-text search extensions
 
@@ -111,29 +111,81 @@ Jena supports `LET` where the variable being assigned may already be set in the 
 
 ## GraphDB
 
-[GraphDB documentation](http://graphdb.ontotext.com/documentation/enterprise/)
+See [GraphDB documentation](http://graphdb.ontotext.com/documentation/enterprise/), especially [Plugins](https://graphdb.ontotext.com/documentation/enterprise/plug-ins.html) (most are introduced with comprehensive use cases)
 
-### Enterprise Connectors
+### RDF-star and SPARQL-star
+- [RDF-star and SPARQL-star](https://graphdb.ontotext.com/documentation/enterprise/devhub/rdf-sparql-star.html)
 
-[Connectors](http://graphdb.ontotext.com/documentation/enterprise/connectors.html) to Lucene, SOLR, Elastic that implement FTS, sorting, limit/offset, snippet extraction (hit highlighting), facets (including hierarchical), aggregations, sub-aggregations
+### Functions
 
-### Mongo Connector
+- [Functions Reference](https://graphdb.ontotext.com/documentation/enterprise/sparql-functions-reference.html): mathematical, datetime, SPIN functions, RDF-star extensions, GeoSPARQL and GeoSPARQL extensions
+- Also supports RDF4J "extended mathematics operations" described above
+- [JavaScript Functions](https://graphdb.ontotext.com/documentation/enterprise/javascript-functions.html)
 
-[GraphDB-Mongo Integration](http://graphdb.ontotext.com/documentation/standard/integrating-graphdb-with-mongodb.html) so you can store voluminous JSON in Mongo, and take only relevant parts of them as JSON-LD to GraphDB.
+### Full-Text-Search, Faceting, Text Analysis
+- [Autocomplete](https://graphdb.ontotext.com/documentation/enterprise/autocomplete-index.html) for simple autocomplete queries
+- [Connectors](http://graphdb.ontotext.com/documentation/enterprise/connectors.html) to Lucene, SOLR, Elastic that implement FTS, advanced ranking, limit/offset, snippet extraction (hit highlighting), facets (including hierarchical), aggregations, sub-aggregations
+- [Text Mining](https://graphdb.ontotext.com/documentation/enterprise/text-mining-plugin.html) to invoke any text mining software returning JSON. 
+  Examples with Spacy, Ontotext CES (concept extraction service), Google Cloud Natural Language API, Refinitiv API
 
-### Reasoning Control
+### Connectors, Virtualization
+- [SQL Access over JDBC](https://graphdb.ontotext.com/documentation/enterprise/sql-access-over-jdbc.html): exposes the result of SPARQL queries as SQL tables, which you can further query and combine with Apache Calcite to use in traditional BI tools
+- [RDBMS Virtualization](https://graphdb.ontotext.com/documentation/enterprise/virtualization.html): translates SPARQL queries to SQL queries following an R2RML or OBDA mapping. 
+- [GraphDB-Mongo Integration](http://graphdb.ontotext.com/documentation/standard/integrating-graphdb-with-mongodb.html): so you can store voluminous JSON in Mongo, and take only relevant parts of them as JSON-LD to GraphDB.
+- [Kafka GraphDB connector](https://graphdb.ontotext.com/documentation/enterprise/kafka-graphdb-connector.html): send selected changes from the RDF store to Kafka topics.
+- [Internal Federation](https://graphdb.ontotext.com/documentation/enterprise/internal-federation.html): faster and secure SPARQL Federation 
+- [FedX Federation](https://graphdb.ontotext.com/documentation/enterprise/fedx-federation.html): federation without having to explicitly say which endpoint should execute which part of the query
 
-Builtin graphs `onto:implicit` and `onto:explicit` return only inferred/explicit triples respectively. This is similar to SPARQL Entailment regimes but not compatible.
-[Delete optimization](http://graphdb.ontotext.com/documentation/enterprise/delete-optimisations.html): inferred triples without support are retracted (no full re-infer is needed). Predicate `onto:schemaTransaction` is used to mark axiomatic (T-Box) triples to make this process more efficient.
-[sameAs optimization](http://graphdb.ontotext.com/documentation/enterprise/sameas-optimisation.html): sameAs-equivalent URLs are treated as a cluster, and combinatorial triple expansion is avoided. Graph `onto:disable-sameAs` controls whether such triples should be returned in result sets (whether the clustered URLs should be enumerated).
+### Geospatial
+- [Geospatial extension](https://graphdb.ontotext.com/documentation/enterprise/geo-spatial-extensions.html): simple 2-dimensional geospatial data that uses the WGS84 vocabulary
+- [GeoSPARQL support](https://graphdb.ontotext.com/documentation/enterprise/geosparql-support.html) for more complex OGC GeoSPARQL data and region operations
 
-### Explain Plan
+### Graph Search
+- [RDF Rank](https://graphdb.ontotext.com/documentation/enterprise/rdf-rank.html): like Page Rank but for RDF graphs. Very useful for ranking nodes if you don't have a more elaborate measure
+- [Semantic Similarity Search](http://graphdb.ontotext.com/documentation/enterprise/semantic-similarity-searches.html) based on text and graph (predication) vector embedding (distributional semantics)
+- [Graph Path Search](https://graphdb.ontotext.com/documentation/standard/graph-path-search.html) that uses SERVICE in two different ways:
+  - (outer) To invoke the search algorithm (like Blazegraph and others do)
+  - (inner) To specify the triple pattern for each step (where you can use Sparql Property Paths or any other patterns)
 
-[Explain Plan](http://graphdb.ontotext.com/documentation/enterprise/explain-plan.html): Graph `onto:explain` returns a query plan, instead of actually executing the query
+Eg here's a search of actors related through films (your typical [Six Degrees of Kevin Bacon](https://en.wikipedia.org/wiki/Six_Degrees_of_Kevin_Bacon) problem):
+```sparql
+PREFIX path: <http://www.ontotext.com/path#>
+SELECT ?edge ?index ?path
+WHERE {
+    VALUES (?src ?dst) {
+        ( <http://dbpedia.org/resource/Chris_Evans_(actor)> <http://dbpedia.org/resource/Chris_Hemsworth> )
+    }
+    SERVICE <http://www.ontotext.com/path#search> {
+        <urn:path> path:findPath path:allPaths ;
+                   path:sourceNode ?src ;
+                   path:destinationNode ?dst ;
+                   path:pathIndex ?path ;
+                   path:minPathLength 2 ;
+                   path:startNode ?start;
+                   path:resultBinding ?edge ;
+                   path:endNode ?end;
+                   path:resultBindingIndex ?index .
+        SERVICE <urn:path> {
+            ?film a <http://dbpedia.org/ontology/Film> .
+            ?film <http://dbpedia.org/property/starring> ?start .
+            ?film <http://dbpedia.org/property/starring> ?end .
+        }
+    }
+}
+```
 
-### Semantic Similarity
+### Reasoning, Proof, Explain
 
-[Semantic similarity searches](http://graphdb.ontotext.com/documentation/enterprise/semantic-similarity-searches.html) based on text and graph (predication) vector embedding (distributional semantics)
+- [Reasoning](https://graphdb.ontotext.com/documentation/standard/reasoning.html): standard (from RDFS to OWL RL and QL) and custom
+- Dynamic [operations on rulesets](https://graphdb.ontotext.com/documentation/standard/reasoning.html#operations-on-rulesets)
+- Builtin graphs `onto:implicit` and `onto:explicit` return only inferred/explicit triples respectively. This is similar to SPARQL Entailment regimes but not compatible.
+- [Delete optimization](http://graphdb.ontotext.com/documentation/enterprise/delete-optimisations.html): inferred triples without support are retracted (no full re-infer is needed). Predicate `onto:schemaTransaction` is used to mark axiomatic (T-Box) triples to make this process more efficient.
+- [sameAs optimization](http://graphdb.ontotext.com/documentation/enterprise/sameas-optimisation.html): sameAs-equivalent URLs are treated as a cluster, and combinatorial triple expansion is avoided. Graph `onto:disable-sameAs` controls whether such triples should be returned in result sets (whether the clustered URLs should be enumerated).
+- [Explain Plan](http://graphdb.ontotext.com/documentation/enterprise/explain-plan.html): Graph `onto:explain` returns a query plan, instead of actually executing the query
+- [Change Tracking](https://graphdb.ontotext.com/documentation/enterprise/change-tracking.html) in the context of a transaction identified by a unique ID.
+- [Data History and Versioning](https://graphdb.ontotext.com/documentation/enterprise/data-history-and-versioning.html) enables you to access past states of the database. Complements the `SPOC` index with `D` (transaction Datetime) and Insert/Delete flag
+- [Provenance](https://graphdb.ontotext.com/documentation/enterprise/provenance-plugin.html): Generation of inference closure from a specific named graph at query time.
+- [Proof](https://graphdb.ontotext.com/documentation/enterprise/proof-plugin.html): Find out how a given statement has been derived by the inferencer.
 
 ## Blazegraph
 
