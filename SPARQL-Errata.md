@@ -1,6 +1,6 @@
 This page is a collection of suspected errata for the SPARQL specifications.
 
-See also the [official list](https://www.w3.org/2013/sparql-errata) of known and reported errata.
+See also the [sparql-errata page](https://www.w3.org/2013/sparql-errata) of known and reported errata.
 
 ## SPARQL 1.1 Query Language
 
