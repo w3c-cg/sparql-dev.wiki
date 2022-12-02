@@ -43,6 +43,9 @@ strDT("foo", rdf:langString)
 ```
 This special case should be a type error.
 
+### [18.2.2 Converting Graph Patterns](https://www.w3.org/TR/sparql11-query/#convertGraphPattern)
+Editorial: `s/simpification/simplification/`
+
 ### [18.2.2.6 Translate Graph Patterns](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#sparqlTranslateGraphPatterns)
 The translation of GroupGraphPattern initialises a variable “FS” but never uses it.
 
