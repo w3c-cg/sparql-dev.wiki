@@ -65,7 +65,7 @@ The text in [18.2.4.3](https://www.w3.org/TR/sparql11-query/#sparqlAlgebraFinalV
 ### [19.4 Comments](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#grammarComments)
 > Comments in SPARQL queries take the form of '#', outside an IRI or string
 
-This is insufficiently precise. AIUI, the intention is that a `#` character in the local part of a prefixed name ends the prefixed name and starts a comment, except if the character is escaped as `\#`. It would be more accurate to say: “outside of the productinos `String`, `IRIREF` and `PN_LOCAL_ESC`. (Incidentally, the Turtle spec has the same problem.)
+This is insufficiently precise. AIUI, the intention is that a `#` character in the local part of a prefixed name ends the prefixed name and starts a comment, except if the character is escaped as `\#`. It would be more accurate to say: “outside of the productions `String`, `IRIREF` and `PN_LOCAL_ESC`. (Incidentally, the Turtle spec has the same problem.)
 
 ### [19.7 Escape sequences in strings](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#grammarEscapes)
 > In addition to the codepoint escape sequences, the following escape sequences any string production
