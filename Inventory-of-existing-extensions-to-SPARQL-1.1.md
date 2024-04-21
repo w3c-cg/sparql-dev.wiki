@@ -9,6 +9,7 @@
 * [Stardog](Inventory-of-existing-extensions-to-SPARQL-1.1#stardog)
 * [Virtuoso](Inventory-of-existing-extensions-to-SPARQL-1.1#virtuoso)
 * [OPT+](Inventory-of-existing-extensions-to-SPARQL-1.1#opt)
+* [AnzoGraph DB](Inventory-of-existing-extensions-to-SPARQL-1.1#anzograph)
 
 ## Eclipse RDF4J
 
@@ -597,3 +598,11 @@ Macro may refer to macro defined before, named libraries of macro can be created
 ## OPT+
 
 See [Sijin Cheng and Olaf Hartig: OPT+: A Monotonic Alternative to OPTIONAL in SPARQL](https://doi.org/10.13052/jwe1540-9589.18135)
+
+## AnzoGraph DB
+
+Window Aggregate and Ranking Functions
+https://docs.cambridgesemantics.com/anzograph/v2.5/userdoc/system-window.htm
+
+Some other extensions can be found here:
+https://docs.cambridgesemantics.com/anzograph/v2.5/userdoc/system.htm
