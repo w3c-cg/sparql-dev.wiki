@@ -9,7 +9,7 @@
 * [Stardog](Inventory-of-existing-extensions-to-SPARQL-1.1#stardog)
 * [Virtuoso](Inventory-of-existing-extensions-to-SPARQL-1.1#virtuoso)
 * [OPT+](Inventory-of-existing-extensions-to-SPARQL-1.1#opt)
-* [AnzoGraph DB](Inventory-of-existing-extensions-to-SPARQL-1.1#anzograph)
+* [AnzoGraph DB](Inventory-of-existing-extensions-to-SPARQL-1.1#anzograph-db)
 
 ## Eclipse RDF4J
 
